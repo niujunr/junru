@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-27 23:50 +0800",
+ "updated": "2026-11-28 23:50 +0800",
  "first": "2026-04-26",
  "tools": [
   {
@@ -32,9 +32,9 @@
   "to": "2026-11-01"
  },
  "chatgpt": {
-  "lifetime": 10984947534,
-  "asOf": "2026-11-27 23:50 +0800",
-  "currentStreakDays": 66,
+  "lifetime": 11113879414,
+  "asOf": "2026-11-28 23:50 +0800",
+  "currentStreakDays": 68,
   "peakDailyTokens": 496956705
  },
  "official": {
@@ -592,12 +592,18 @@
   },
   "2026-11-26": {
    "codex": 153727375,
-   "chatgpt": 161482666,
+   "chatgpt": 186187207,
    "antigravity": 201250547
   },
   "2026-11-27": {
    "codex": 72748003,
-   "antigravity": 235602816
+   "chatgpt": 103150781,
+   "antigravity": 236905521
+  },
+  "2026-11-28": {
+   "codex": 9402001,
+   "chatgpt": 1076558,
+   "antigravity": 289137605
   }
  },
  "estimated": [
@@ -699,7 +705,7 @@
   {
    "tool": "codex",
    "name": "gpt-6-astra",
-   "tokens": 4288303559
+   "tokens": 4294665677
   },
   {
    "tool": "claude_code",
@@ -714,22 +720,22 @@
   {
    "tool": "antigravity",
    "name": "Gemini 4 Neon",
-   "tokens": 1144953470
+   "tokens": 1252460753
   },
   {
    "tool": "antigravity",
    "name": "Gemini 4 Hydrogen",
-   "tokens": 981632015
+   "tokens": 1049128967
+  },
+  {
+   "tool": "antigravity",
+   "name": "Gemini 4 Carbon",
+   "tokens": 876925147
   },
   {
    "tool": "codex",
    "name": "gpt-6.2-astra",
    "tokens": 850453986
-  },
-  {
-   "tool": "antigravity",
-   "name": "Gemini 4 Carbon",
-   "tokens": 761489072
   },
   {
    "tool": "grok",
@@ -749,7 +755,7 @@
   {
    "tool": "codex",
    "name": "codex-auto-review",
-   "tokens": 468414386
+   "tokens": 469668744
   },
   {
    "tool": "antigravity",
