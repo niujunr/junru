@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-03 17:29 +0800",
+ "updated": "2026-12-03 23:50 +0800",
  "first": "2026-04-26",
  "tools": [
   {
@@ -33,7 +33,7 @@
  },
  "chatgpt": {
   "lifetime": 11120911081,
-  "asOf": "2026-12-03 17:29 +0800",
+  "asOf": "2026-12-03 23:50 +0800",
   "currentStreakDays": 0,
   "peakDailyTokens": 496956705
  },
@@ -620,7 +620,7 @@
    "antigravity": 299054405
   },
   "2026-12-03": {
-   "antigravity": 50341175
+   "antigravity": 131577771
   }
  },
  "estimated": [
@@ -732,7 +732,7 @@
   {
    "tool": "antigravity",
    "name": "Gemini 4 Neon",
-   "tokens": 1776745436
+   "tokens": 1824766429
   },
   {
    "tool": "codex",
@@ -742,12 +742,12 @@
   {
    "tool": "antigravity",
    "name": "Gemini 4 Hydrogen",
-   "tokens": 1186473499
+   "tokens": 1206500359
   },
   {
    "tool": "antigravity",
    "name": "Gemini 4 Carbon",
-   "tokens": 970836024
+   "tokens": 980851722
   },
   {
    "tool": "codex",
@@ -782,7 +782,7 @@
   {
    "tool": "antigravity",
    "name": "Claude Opus 5.5",
-   "tokens": 196690949
+   "tokens": 199839410
   },
   {
    "tool": "antigravity",
@@ -838,6 +838,11 @@
    "tool": "claude_code",
    "name": "Opus 4.8",
    "tokens": 35815
+  },
+  {
+   "tool": "antigravity",
+   "name": "Gemini 3.5 Flash Lite",
+   "tokens": 24584
   }
  ],
  "antigravityImports": 1
