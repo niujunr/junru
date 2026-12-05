@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-05 17:07 +0800",
+ "updated": "2026-12-05 23:50 +0800",
  "first": "2026-04-26",
  "tools": [
   {
@@ -33,7 +33,7 @@
  },
  "chatgpt": {
   "lifetime": 11120911081,
-  "asOf": "2026-12-05 17:07 +0800",
+  "asOf": "2026-12-05 23:50 +0800",
   "currentStreakDays": 0,
   "peakDailyTokens": 496956705
  },
@@ -626,7 +626,7 @@
    "antigravity": 459617552
   },
   "2026-12-05": {
-   "antigravity": 344904921
+   "antigravity": 345713165
   }
  },
  "estimated": [
@@ -747,7 +747,7 @@
   {
    "tool": "antigravity",
    "name": "Gemini 4 Neon",
-   "tokens": 2475492229
+   "tokens": 2476300473
   },
   {
    "tool": "codex",
