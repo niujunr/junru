@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="牛君儒每天使用 Claude、ChatGPT、Grok 和 Gemini 的 Token 用量，每天自动更新。">
     <title>AI 用量 — 牛君儒</title>
-    <link rel="stylesheet" href="styles.css?v=20261121">
+    <link rel="stylesheet" href="styles.css?v=20261208">
     <link rel="icon" href="assets/icon-32.png" sizes="32x32" type="image/png">
     <link rel="apple-touch-icon" href="assets/icon-180.png">
     <meta property="og:type" content="website">
@@ -78,6 +78,21 @@
         </div>
       </section>
 
+      <section class="usage-section" id="gh-section" aria-labelledby="gh-title" hidden>
+        <div class="usage-section-head">
+          <h2 id="gh-title">GitHub 活跃度</h2>
+          <a class="usage-gh-link" id="gh-link" href="https://github.com/niujunr" target="_blank" rel="noopener noreferrer">@niujunr ↗</a>
+        </div>
+        <p class="usage-sub" id="gh-sub"></p>
+        <dl class="usage-mini usage-gh-stats" id="gh-stats"></dl>
+        <div class="usage-cal-scroll" id="gh-calendar"></div>
+        <div class="usage-legend">
+          <span class="usage-ramp">少 <i class="usage-swatch usage-gh-q1"></i><i class="usage-swatch usage-gh-q2"></i><i class="usage-swatch usage-gh-q3"></i><i class="usage-swatch usage-gh-q4"></i> 多</span>
+          <span><i class="usage-swatch usage-q0"></i>无贡献</span>
+          <span class="usage-gh-note">含匿名私有库提交 · 悬停可对照当日 AI Token 用量</span>
+        </div>
+      </section>
+
       <section class="usage-section" aria-labelledby="models-title">
         <h2 id="models-title">按模型</h2>
         <table class="usage-table" id="models"></table>
@@ -98,6 +113,6 @@
 
     <div class="usage-tip" id="tip" role="tooltip" hidden></div>
 
-    <script src="usage.js?v=20261124"></script>
+    <script src="usage.js?v=20261208"></script>
   </body>
 </html>

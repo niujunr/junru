@@ -38,6 +38,13 @@
     thTool: 'Tool', thModel: 'Model', thTokens: 'Tokens',
     loadError: 'Usage data couldn’t be loaded. Please refresh later.',
     modelNames: { 'Grok 对话': 'Grok chat' },
+    ghSub: 'Code commits, pull requests and issues aligned with the AI usage timeline above.',
+    ghPastYear: 'Past 12 months', ghActiveDays: 'Active days', ghPeak: 'Busiest day', ghLast30: 'Last 30 days',
+    ghInclPrivate: 'incl. private',
+    ghContribs: function (n) { return n + (n === 1 ? ' contribution' : ' contributions'); },
+    ghNone: 'No GitHub contributions',
+    ghAiTokens: 'AI Tokens',
+    ghCalLabel: function (a, b) { return 'GitHub activity calendar, ' + a + ' to ' + b; },
   } : {
     total: '合计',
     estimate: 'ChatGPT 的数字是估算',
@@ -68,6 +75,13 @@
     thTool: '工具', thModel: '模型', thTokens: 'Token',
     loadError: '用量数据暂时加载不出来，请稍后刷新。',
     modelNames: {},
+    ghSub: '代码提交、PR 与 Issue 活跃度，与上方 AI 用量日历按同一时间轴对齐。',
+    ghPastYear: '近一年贡献', ghActiveDays: '活跃天数', ghPeak: '单日最高', ghLast30: '最近 30 天',
+    ghInclPrivate: '含私有库',
+    ghContribs: function (n) { return n + ' 次贡献'; },
+    ghNone: '当天无 GitHub 贡献',
+    ghAiTokens: '当日 AI 用量',
+    ghCalLabel: function (a, b) { return 'GitHub 贡献日历，' + a + ' 到 ' + b; },
   };
 
   // 按厂商分四栏，数据文件里的各个工具归到对应的厂商下。
@@ -162,6 +176,9 @@
     if (id && id !== 'all') return groupTotal(r, id);
     return STACK.reduce(function (s, g) { return s + groupTotal(r, g); }, 0);
   }
+  function ghCount(k) {
+    return (D && D.github && D.github.days && D.github.days[k]) || 0;
+  }
   function shanghaiClock() { return new Date(Date.now() + 8 * 3600000); }
   function today() { return shanghaiClock().toISOString().slice(0, 10); }
   function snapshotDay() {
@@ -198,24 +215,35 @@
   function row(a, b) { return '<div class="usage-tip-row"><span>' + a + '</span><span>' + b + '</span></div>'; }
   function keyDot(id) { return '<i class="usage-dot usage-key-' + id + '"></i>'; }
   function dayTip(k) {
-    var r = D.days[k], ev = eventOn(k), html = '<b>' + dayLabel(k) + '</b>';
+    var r = D.days[k], ev = eventOn(k), gh = ghCount(k), html = '<b>' + dayLabel(k) + '</b>';
     if (ev) html += '<div class="usage-tip-note">' + esc(EN ? ev.en : ev.zh) + '</div>';
     if (r) {
       ORDER.forEach(function (id) { var v = groupTotal(r, id); if (v) html += row(keyDot(id) + group(id).name, num(v)); });
       html += row(TEXT.total, num(dayTotal(k)));
+      if (gh) html += row(keyDot('github') + 'GitHub', TEXT.ghContribs(gh));
       if (localEstimate(k)) html += '<div class="usage-tip-note">' + TEXT.estimate + '</div>';
       return html;
     }
-    if (D.seen.indexOf(k) >= 0) return html + '<div>' + TEXT.seen + '</div>';
-    return html + '<div>' + TEXT.none + '</div>';
+    if (D.seen.indexOf(k) >= 0) html += '<div>' + TEXT.seen + '</div>';
+    else html += '<div>' + TEXT.none + '</div>';
+    if (gh) html += row(keyDot('github') + 'GitHub', TEXT.ghContribs(gh));
+    return html;
   }
-  function bindTips(root) {
-    var on = function (e) { var t = e.target.closest('[data-day]'); if (t) showTip(e, dayTip(t.getAttribute('data-day'))); else hideTip(); };
+  function ghTip(k) {
+    var gh = ghCount(k), ai = dayTotal(k), html = '<b>' + dayLabel(k) + '</b>';
+    html += gh ? row(keyDot('github') + 'GitHub', TEXT.ghContribs(gh)) : '<div>' + TEXT.ghNone + '</div>';
+    if (ai > 0) html += row(TEXT.ghAiTokens, num(ai));
+    return html;
+  }
+  function bindTips(root, attr, fn) {
+    if (!root) return;
+    var a = attr || 'data-day', tipFn = fn || dayTip;
+    var on = function (e) { var t = e.target.closest('[' + a + ']'); if (t) showTip(e, tipFn(t.getAttribute(a))); else hideTip(); };
     root.addEventListener('pointermove', on);
     root.addEventListener('pointerdown', on);
     root.addEventListener('pointerleave', function (e) { if (e.pointerType !== 'touch') hideTip(); });
   }
-  document.addEventListener('pointerdown', function (e) { if (!e.target.closest('[data-day], .usage-curve')) hideTip(); });
+  document.addEventListener('pointerdown', function (e) { if (!e.target.closest('[data-day], [data-gh-day], .usage-curve')) hideTip(); });
 
   // ---------- SVG ----------
   function svg(w, h, label) {
@@ -443,6 +471,8 @@
       if (ev) html += '<div class="usage-tip-note">' + esc(EN ? ev.en : ev.zh) + '</div>';
       ORDER.forEach(function (id) { if (p[id]) html += row(keyDot(id) + group(id).name, num(p[id])); });
       html += row(TEXT.total, num(p.all)) + row(TEXT.thatDay, num(p.day));
+      var gh = ghCount(p.k);
+      if (gh) html += row(keyDot('github') + 'GitHub', TEXT.ghContribs(gh));
       showTip(e, html);
     };
     var leave = function (e) { if (e.pointerType !== 'touch') { cross.setAttribute('visibility', 'hidden'); hideTip(); } };
@@ -540,6 +570,81 @@
     whenSeen(box, function () { s.classList.add('is-lit'); }, 0.6);
   }
 
+  // ---------- GitHub 活跃度日历 ----------
+  function renderGitHub(anim) {
+    var sec = $('#gh-section'), box = $('#gh-calendar');
+    var gh = D && D.github;
+    if (!sec || !box || !gh || !gh.days) { if (sec) sec.hidden = true; return; }
+    sec.hidden = false;
+    var login = gh.login || 'niujunr';
+    var link = $('#gh-link');
+    if (link) { link.href = 'https://github.com/' + encodeURIComponent(login); link.textContent = '@' + login + ' ↗'; }
+    var sub = $('#gh-sub');
+    if (sub) sub.textContent = TEXT.ghSub;
+
+    var ghKeys = Object.keys(gh.days).filter(function (k) { return gh.days[k] > 0; }).sort();
+    var endKey = gh.to || snapshotDay();
+    var end = parseDay(endKey);
+    // 与上方 AI 用量日历时间轴对齐（若有更早的 GitHub 提交则一并纳入，最多显示 53 周）
+    var firstKey = D.first || (ghKeys[0] || endKey);
+    if (ghKeys.length && ghKeys[0] < firstKey) firstKey = ghKeys[0];
+    var start = parseDay(firstKey);
+    var maxWeeks = 53;
+    var gridStart = addDays(start, -((start.getDay() + 6) % 7));
+    var weeks = Math.floor(diff(key(gridStart), key(end)) / 7) + 1;
+    if (weeks > maxWeeks) { gridStart = addDays(gridStart, (weeks - maxWeeks) * 7); weeks = maxWeeks; start = gridStart; }
+
+    var peakDay = null, peak = 0;
+    ghKeys.forEach(function (k) { var v = gh.days[k]; if (v > peak) { peak = v; peakDay = k; } });
+    var last30 = 0;
+    for (var i = 0; i < 30; i++) last30 += ghCount(key(addDays(end, -i)));
+    var total = gh.total != null ? gh.total : ghKeys.reduce(function (s, k) { return s + gh.days[k]; }, 0);
+    var stats = $('#gh-stats');
+    if (stats) {
+      stats.innerHTML = [
+        [TEXT.ghPastYear, total.toLocaleString(EN ? 'en-US' : 'zh-CN') + '<small>' + TEXT.ghInclPrivate + '</small>'],
+        [TEXT.ghActiveDays, TEXT.days(ghKeys.length)],
+        [TEXT.ghPeak, peak.toLocaleString(EN ? 'en-US' : 'zh-CN') + (peakDay ? '<small>' + md(peakDay) + '</small>' : '')],
+        [TEXT.ghLast30, last30.toLocaleString(EN ? 'en-US' : 'zh-CN')],
+      ].map(function (x) { return '<div><dt>' + x[0] + '</dt><dd>' + x[1] + '</dd></div>'; }).join('');
+    }
+
+    var lw = EN ? 30 : 22, th = 20, gap = 3;
+    var cell = Math.max(10, Math.min(20, Math.floor((box.clientWidth - lw) / weeks) - gap));
+    var W = lw + weeks * (cell + gap), H = th + 7 * (cell + gap);
+    var s = svg(W, H, TEXT.ghCalLabel(key(start), key(end)));
+    s.style.display = 'block';
+
+    var vals = ghKeys.map(function (k) { return gh.days[k]; }).sort(function (a, b) { return a - b; });
+    var q = function (p) { return vals.length ? vals[Math.min(vals.length - 1, Math.floor(p * vals.length))] : 1; };
+    var t1 = q(0.25), t2 = q(0.5), t3 = q(0.75);
+    var level = function (v) { return v <= t1 ? 1 : v <= t2 ? 2 : v <= t3 ? 3 : 4; };
+
+    [0, 2, 4].forEach(function (rIdx) {
+      el(s, 'text', { x: 0, y: th + rIdx * (cell + gap) + cell / 2 + 4, class: 'usage-ax' }, EN ? WD_EN[(rIdx + 1) % 7] : WD_ZH[(rIdx + 1) % 7]);
+    });
+    var lastLabel = -9;
+    for (var w = 0; w < weeks; w++) {
+      for (var dow = 0; dow < 7; dow++) {
+        var d = addDays(gridStart, w * 7 + dow);
+        if (d < start || d > end) continue;
+        var k = key(d), v = ghCount(k);
+        if ((d.getDate() === 1 || (w === 0 && +d === +start)) && w - lastLabel >= 3) {
+          el(s, 'text', { x: lw + w * (cell + gap), y: 12, class: 'usage-ax' }, monthLabel(d));
+          lastLabel = w;
+        }
+        var cls = v > 0 ? 'usage-gh-q' + level(v) : 'usage-q0';
+        var rect = el(s, 'rect', { x: lw + w * (cell + gap), y: th + dow * (cell + gap), width: cell, height: cell, rx: 2, class: 'usage-cell ' + cls + (k === today() ? ' usage-today' : ''), 'data-gh-day': k });
+        if (anim) rect.style.transitionDelay = Math.round(w / Math.max(1, weeks - 1) * 900) + 'ms';
+      }
+    }
+    box.replaceChildren(s);
+    box.scrollLeft = box.scrollWidth;
+    if (!anim) return;
+    s.classList.add('usage-cal-anim');
+    whenSeen(box, function () { s.classList.add('is-lit'); }, 0.6);
+  }
+
   // ---------- 每日明细：按月分组，每天一行，构成条按单日最高的那天算长度 ----------
   function renderDaily() {
     var days = Object.keys(D.days).filter(function (k) { return dayTotal(k) > 0; }).sort().reverse();
@@ -606,7 +711,7 @@
   }
 
   // ---------- 启动 ----------
-  function renderCharts() { renderCurve(false); renderCalendar(false); }
+  function renderCharts() { renderCurve(false); renderCalendar(false); renderGitHub(false); }
   $('#tool-chips').addEventListener('click', function (e) {
     var b = e.target.closest('button'); if (!b) return;
     state.tool = b.getAttribute('data-tool');
@@ -619,6 +724,7 @@
   $('#models').addEventListener('click', function (e) { if (e.target.closest('.usage-model-fold')) { state.modelsExpanded = true; renderModels(); } });
   $('#models').addEventListener('keydown', function (e) { if ((e.key === 'Enter' || e.key === ' ') && e.target.closest('.usage-model-fold')) { e.preventDefault(); state.modelsExpanded = true; renderModels(); } });
   bindTips($('#calendar'));
+  bindTips($('#gh-calendar'), 'data-gh-day', ghTip);
 
   function getJSON(url, options) {
     return fetch(url + '?v=' + Date.now(), options).then(function (r) {
@@ -653,7 +759,7 @@
     ORDER = ORDER.slice().sort(function (a, b) { return (vt[b] || 0) - (vt[a] || 0); });
     var chips = $('#tool-chips');
     if (chips) ORDER.forEach(function (id) { var btn = $('#chip-' + id); if (btn) chips.appendChild(btn); });
-    renderHero(MOTION); renderModels(); renderDaily(); renderCurve(MOTION); renderCalendar(MOTION);
+    renderHero(MOTION); renderModels(); renderDaily(); renderCurve(MOTION); renderCalendar(MOTION); renderGitHub(MOTION);
     var lastW = document.body.clientWidth, raf = 0;
     window.addEventListener('resize', function () {
       if (document.body.clientWidth === lastW) return; lastW = document.body.clientWidth;

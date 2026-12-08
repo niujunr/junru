@@ -655,6 +655,29 @@ li { margin: 0.28rem 0; }
 .usage-key-chatgpt { background: repeating-linear-gradient(135deg, var(--usage-chatgpt-a) 0 1.5px, var(--usage-chatgpt-b) 1.5px 4px); box-shadow: inset 0 0 0 1px var(--usage-chatgpt-a); }
 .usage-key-grok { background: var(--usage-grok); }
 .usage-key-gemini { background: var(--usage-gemini); }
+.usage-key-github { background: #30a14e; }
+
+/* GitHub 活跃度（与 AI 用量日历联动） */
+.usage-gh-link {
+  color: var(--muted);
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+.usage-gh-link:hover,
+.usage-gh-link:focus-visible { color: var(--accent); }
+.usage-gh-stats {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 0 0 1.25rem;
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+}
+.usage-gh-stats > div { padding: 0.75rem 0.9rem; }
+.usage-gh-stats > div:first-child { padding-left: 0; }
+.usage-gh-q1 { fill: #9be9a8; background-color: #9be9a8; }
+.usage-gh-q2 { fill: #40c463; background-color: #40c463; }
+.usage-gh-q3 { fill: #30a14e; background-color: #30a14e; }
+.usage-gh-q4 { fill: #216e39; background-color: #216e39; }
+.usage-gh-note { color: var(--muted); }
 
 /* 累计曲线 */
 .usage-curve { position: relative; }
@@ -775,4 +798,7 @@ li { margin: 0.28rem 0; }
   .usage-vendor { grid-template-columns: 5.4rem minmax(0, 1fr) 4.6rem 2.8rem; gap: 0.6rem; }
   .usage-mini dd { font-size: 1rem; }
   .usage-mini dd small { display: block; margin-left: 0; }
+  .usage-gh-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .usage-gh-stats > div:nth-child(3) { padding-left: 0; border-left: 0; }
+  .usage-gh-stats > div:nth-child(n+3) { border-top: 1px solid var(--rule); }
 }
