@@ -680,6 +680,7 @@ li { margin: 0.28rem 0; }
 .usage-gh-note { color: var(--muted); }
 
 /* 累计曲线 */
+.usage-curve-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 0.55rem 1.25rem; }
 .usage-curve { position: relative; }
 .usage-curve svg { display: block; overflow: visible; }
 .usage-area-chatgpt { fill: url(#usage-curve-stripes); }

@@ -105,7 +105,7 @@
   var SHOW_DAYS = 10, SHOW_MODELS = 10;
   var CAL_START = '2026-09-01';
   var D = null, OFFICIAL = null;
-  var state = { tool: 'all', expanded: false, modelsExpanded: false };
+  var state = { tool: 'all', scale: 'linear', expanded: false, modelsExpanded: false };
   var $ = function (s) { return document.querySelector(s); };
 
   // 动效：只在第一次滚到时播一次；浏览器不支持或系统开了"减少动态效果"就直接显示最终画面
@@ -267,6 +267,25 @@
     for (var v = 0; v <= top + step / 2; v += step) ticks.push(v);
     return { top: top, ticks: ticks };
   }
+  function logTicks(minVal, maxVal) {
+    var loExp = Math.floor(Math.log10(Math.max(1, minVal)));
+    var lo = Math.pow(10, loExp);
+    var hiExp = Math.floor(Math.log10(Math.max(lo * 10, maxVal)));
+    var hi = Math.pow(10, hiExp + 1);
+    var mults = [1, 2, 5];
+    for (var i = 0; i < mults.length; i++) {
+      var cand = mults[i] * Math.pow(10, hiExp);
+      if (cand >= maxVal * 1.15) { hi = cand; break; }
+    }
+    var ticks = [];
+    for (var e = loExp; e <= hiExp + 1; e++) {
+      for (var j = 0; j < mults.length; j++) {
+        var v = mults[j] * Math.pow(10, e);
+        if (v >= lo * 0.999 && v <= hi * 1.001) ticks.push(v);
+      }
+    }
+    return { min: lo, top: hi, ticks: ticks };
+  }
   function legendHTML() {
     return ORDER.map(function (id) { return '<span><i class="usage-swatch usage-key-' + id + '"></i>' + group(id).name + '</span>'; }).join('');
   }
@@ -338,15 +357,15 @@
   }
 
   // ---------- 累计曲线 ----------
-  // 从最后一段长时间没用（超过 30 天）之后开始画，更早的用量算进起点，图的左边就不会空一大截
+  // 从 CAL_START（2026-09-01）开始画，更早的用量算进起点，与下方两张热力图保持同一时间窗口
   function curveSeries() {
     var used = Object.keys(D.days).filter(function (k) { return dayTotal(k) > 0; }).sort();
     if (!used.length) return null;
-    var start = used[0];
-    for (var i = 1; i < used.length; i++) if (diff(used[i - 1], used[i]) > 30) start = used[i];
+    var end = snapshotDay();
+    var start = end >= CAL_START ? CAL_START : used[0];
     var base = zeros();
     used.forEach(function (k) { if (k < start) ORDER.forEach(function (id) { base[id] += groupTotal(D.days[k], id); }); });
-    var end = snapshotDay(), n = diff(start, end) + 1, cum = Object.assign({}, base), out = [];
+    var n = diff(start, end) + 1, cum = Object.assign({}, base), out = [];
     for (var j = 0; j < n; j++) {
       var k = key(addDays(parseDay(start), j)), r = D.days[k];
       ORDER.forEach(function (id) { cum[id] += groupTotal(r, id); });
@@ -376,9 +395,17 @@
     var W = Math.max(300, box.clientWidth), narrow = W < 560;
     var H = narrow ? 240 : 320, ml = 52, mr = 12, mt = 24, mb = 30;
     var pw = W - ml - mr, ph = H - mt - mb;
-    var nt = niceTicks(pts[n - 1].all, 4), top = nt.top;
+    var isLog = state.scale === 'log';
+    var maxAll = pts[n - 1].all;
+    var minPos = pts.reduce(function (m, p) { return p.all > 0 && p.all < m ? p.all : m; }, maxAll || 1);
+    var nt = isLog ? logTicks(minPos, maxAll) : niceTicks(maxAll, 4);
+    var top = nt.top, logMin = isLog ? Math.log10(nt.min) : 0, logSpan = isLog ? Math.max(0.01, Math.log10(top) - logMin) : 1;
     var x = function (i) { return ml + (n > 1 ? pw * i / (n - 1) : pw / 2); };
-    var y = function (v) { return mt + ph * (1 - v / top); };
+    var y = function (v) {
+      if (!isLog) return mt + ph * (1 - v / top);
+      var clamped = Math.max(nt.min, v);
+      return mt + ph * (1 - (Math.log10(clamped) - logMin) / logSpan);
+    };
     var quiet = quietRun(pts);
 
     var s = svg(W, H, TEXT.curveLabel);
@@ -386,8 +413,9 @@
     el(pat, 'rect', { width: 4, height: 4, class: 'usage-chatgpt-bg' });
     el(pat, 'line', { x1: 0, y1: 0, x2: 0, y2: 4, class: 'usage-chatgpt-line' });
     if (quiet) el(s, 'rect', { x: x(quiet.from), y: mt, width: Math.max(1, x(quiet.to) - x(quiet.from)), height: ph, class: 'usage-curve-quiet' });
-    nt.ticks.forEach(function (v) {
-      el(s, 'line', { x1: ml, x2: W - mr, y1: y(v), y2: y(v), class: v ? 'usage-grid' : 'usage-base' });
+    nt.ticks.forEach(function (v, ti) {
+      var isBase = isLog ? ti === 0 : !v;
+      el(s, 'line', { x1: ml, x2: W - mr, y1: y(v), y2: y(v), class: isBase ? 'usage-base' : 'usage-grid' });
       el(s, 'text', { x: ml - 8, y: y(v) + 4, 'text-anchor': 'end', class: 'usage-ax' }, v ? num(v).replace(' ', '') : '0');
     });
     // 月份刻度
@@ -400,8 +428,15 @@
         lastX = x(i);
       }
     });
-    // 按 ORDER 一层层往上叠面积：ChatGPT、Claude、Grok、Gemini
-    var line = function (fn) { return pts.map(function (p, i) { return x(i).toFixed(1) + ',' + y(fn(p)).toFixed(1); }); };
+    // 按 ORDER 一层层往上叠面积；对数刻度下总曲线严格按 log10，下方各厂商面积按占比切分避免视觉失真
+    var yBase = mt + ph;
+    var yBand = function (p, val) {
+      if (!isLog) return y(val);
+      if (p.all <= 0) return yBase;
+      var yTop = y(p.all);
+      return yBase - (yBase - yTop) * (val / p.all);
+    };
+    var lineY = function (fn) { return pts.map(function (p, i) { return x(i).toFixed(1) + ',' + yBand(p, fn(p)).toFixed(1); }); };
     var below = function (j) { return function (p) { var s = 0; for (var i = 0; i < j; i++) s += p[ORDER[i]]; return s; }; };
     var layers = ORDER.map(function (id, j) { return { id: id, up: below(j + 1), low: below(j) }; });
     var plot = el(s, 'g', {}), clip = null;
@@ -410,11 +445,11 @@
       plot.setAttribute('clip-path', 'url(#usage-curve-clip)');
     }
     layers.forEach(function (L) {
-      el(plot, 'path', { d: 'M' + line(L.up).join('L') + 'L' + line(L.low).reverse().join('L') + 'Z', class: 'usage-area-' + L.id });
+      el(plot, 'path', { d: 'M' + lineY(L.up).join('L') + 'L' + lineY(L.low).reverse().join('L') + 'Z', class: 'usage-area-' + L.id });
     });
-    el(plot, 'path', { d: 'M' + line(function (p) { return p.all; }).join('L'), class: 'usage-curve-line' });
+    el(plot, 'path', { d: 'M' + pts.map(function (p, i) { return x(i).toFixed(1) + ',' + y(p.all).toFixed(1); }).join('L'), class: 'usage-curve-line' });
 
-    // 里程碑：累计第一次超过 1 亿、10 亿、50 亿、100 亿……的那天
+    // 里程碑：累计第一次超过 1 亿、10 亿、50 亿、100 亿、200 亿……的那天
     var labels = [], marks = [], thresholds = [1e8, 1e9, 5e9, 1e10, 2e10, 5e10, 1e11, 2e11, 5e11, 1e12];
     thresholds.forEach(function (th) {
       if (series.base >= th) return;
@@ -423,14 +458,18 @@
     // 每个里程碑一组（引线 + 圆点 + 标签），画到它的位置时再出现
     var reveal = [];
     var dot = function (px, py) { return 'M' + (px - 4.5).toFixed(1) + ',' + py.toFixed(1) + 'a4.5,4.5 0 1,0 9,0a4.5,4.5 0 1,0 -9,0'; };
+    var last = pts[n - 1], lx = x(n - 1), ly = y(last.all);
     marks.forEach(function (m, j) {
       var px = x(m.i), py = y(m.v), right = px > ml + pw * 0.6;
       var g = el(s, 'g', { class: 'usage-ms' });
       var item = { x: px, nodes: [g] };
       if (!narrow) {
-        var dy = -(30 + (j % 2) * 34), dx = right ? -14 : 14;
-        el(g, 'path', { d: 'M' + px.toFixed(1) + ',' + py.toFixed(1) + 'L' + (px + dx * 0.7).toFixed(1) + ',' + (py + dy * 0.7).toFixed(1), class: 'usage-curve-leader' });
-        labels.push({ text: m.text, x: px + dx, y: py + dy, end: right, item: item });
+        var nearEnd = right && (lx - px) < 210;
+        var dy = nearEnd ? -34 : -(30 + (j % 2) * 34);
+        var dx = nearEnd ? -30 : (right ? -20 : 14);
+        var labelY = Math.max(mt - 4, py + dy);
+        el(g, 'path', { d: 'M' + px.toFixed(1) + ',' + py.toFixed(1) + 'L' + (px + dx * 0.72).toFixed(1) + ',' + (py + (labelY - py) * 0.72).toFixed(1), class: 'usage-curve-leader' });
+        labels.push({ text: m.text, x: px + dx, y: labelY, end: right, item: item });
       }
       el(g, 'path', { d: dot(px, py), class: 'usage-curve-dot' });
       reveal.push(item);
@@ -450,13 +489,12 @@
       labels.push({ text: eventText(ev), x: px, y: lyEv, center: !narrow, end: narrow, cls: 'usage-curve-label--event', item: item });
       reveal.push(item);
     });
-    var last = pts[n - 1], lx = x(n - 1), ly = y(last.all);
     var todayG = el(s, 'g', { class: 'usage-ms' });
     el(todayG, 'circle', { cx: lx, cy: ly, r: 4.5, class: 'usage-curve-pulse' });
     el(todayG, 'path', { d: dot(lx, ly), class: 'usage-curve-dot' });
     var todayItem = { x: lx, nodes: [todayG] };
     var endLabel = last.k === today() ? TEXT.todayLabel(num(last.all)) : TEXT.asOfDay(last.k) + ' · ' + num(last.all);
-    labels.push({ text: endLabel, x: lx - 12, y: ly - 2, end: true, item: todayItem });
+    labels.push({ text: endLabel, x: lx - 8, y: Math.max(mt - 4, ly - 22), end: true, item: todayItem });
     reveal.push(todayItem);
 
     // 悬停时显示竖线和那天的累计
@@ -716,6 +754,15 @@
 
   // ---------- 启动 ----------
   function renderCharts() { renderCurve(false); renderCalendar(false); renderGitHub(false); }
+  var scaleChips = $('#scale-chips');
+  if (scaleChips) {
+    scaleChips.addEventListener('click', function (e) {
+      var b = e.target.closest('button'); if (!b) return;
+      state.scale = b.getAttribute('data-scale') || 'linear';
+      Array.prototype.forEach.call(scaleChips.querySelectorAll('button'), function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+      renderCurve(false);
+    });
+  }
   $('#tool-chips').addEventListener('click', function (e) {
     var b = e.target.closest('button'); if (!b) return;
     state.tool = b.getAttribute('data-tool');
