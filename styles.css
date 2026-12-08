@@ -150,7 +150,92 @@ p { margin: 0 0 1.1rem; }
 .linkedin-logo { display: block; width: 2.4rem; height: 2.4rem; }
 .linkedin-logo rect { fill: #0a66c2; }
 .linkedin-logo path { fill: #fff; }
+.github-logo { display: block; flex: 0 0 auto; width: 2.4rem; height: 2.4rem; fill: #24292f; }
 .gmail-logo { display: block; flex: 0 0 auto; width: 2.4rem; height: 2.4rem; object-fit: contain; }
+
+/* 精选写作与开源贡献 */
+.feature-item {
+  max-width: 42rem;
+}
+
+.feature-item + .feature-item {
+  margin-top: 1.4rem;
+  padding-top: 1.4rem;
+  border-top: 1px solid var(--rule);
+}
+
+.feature-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.35rem 1rem;
+}
+
+.feature-title {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.06rem;
+  font-weight: 700;
+  line-height: 1.45;
+}
+
+.feature-title a { color: var(--ink); }
+.feature-title a:hover,
+.feature-title a:focus-visible { color: var(--accent); text-decoration: underline; }
+
+.feature-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.7rem;
+  margin: 0.45rem 0 0.65rem;
+  color: var(--muted);
+  font-size: 0.86rem;
+}
+
+.feature-badge {
+  display: inline-block;
+  padding: 0.08rem 0.58rem;
+  border-radius: 999px;
+  background: #eef3f9;
+  color: var(--accent);
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+.feature-badge--merged {
+  background: #f0ecf9;
+  color: #5a32a3;
+}
+
+.feature-desc {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+  line-height: 1.68;
+}
+
+.feature-desc code,
+.plain-list code {
+  padding: 0.08em 0.32em;
+  border-radius: 3px;
+  background: #f3f3f1;
+  color: var(--ink);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.86em;
+}
+
+.feature-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.2rem;
+  margin-top: 0.65rem;
+  font-size: 0.88rem;
+  font-weight: 600;
+}
 
 .page-title { margin-bottom: 0.7rem; }
 .page-lead { max-width: 42rem; color: var(--muted); margin-bottom: 2.8rem; }
