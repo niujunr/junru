@@ -38,7 +38,7 @@
     thTool: 'Tool', thModel: 'Model', thTokens: 'Tokens',
     loadError: 'Usage data couldn’t be loaded. Please refresh later.',
     modelNames: { 'Grok 对话': 'Grok chat' },
-    ghSub: 'Code commits, pull requests and issues aligned with the AI usage timeline above.',
+    ghSub: 'Code commits, pull requests and issues since September 2026, aligned with the AI usage calendar above.',
     ghPastYear: 'Past 12 months', ghActiveDays: 'Active days', ghPeak: 'Busiest day', ghLast30: 'Last 30 days',
     ghInclPrivate: 'incl. private',
     ghContribs: function (n) { return n + (n === 1 ? ' contribution' : ' contributions'); },
@@ -75,7 +75,7 @@
     thTool: '工具', thModel: '模型', thTokens: 'Token',
     loadError: '用量数据暂时加载不出来，请稍后刷新。',
     modelNames: {},
-    ghSub: '代码提交、PR 与 Issue 活跃度，与上方 AI 用量日历按同一时间轴对齐。',
+    ghSub: '自 2026 年 9 月起的代码提交、PR 与 Issue 活跃度，与上方 AI 用量日历按同一时间轴对齐。',
     ghPastYear: '近一年贡献', ghActiveDays: '活跃天数', ghPeak: '单日最高', ghLast30: '最近 30 天',
     ghInclPrivate: '含私有库',
     ghContribs: function (n) { return n + ' 次贡献'; },
@@ -103,6 +103,7 @@
   function eventOn(k) { return EVENTS.filter(function (e) { return e.day === k; })[0] || null; }
   function eventText(ev) { return EN ? (md(ev.day) + ' · ' + ev.en) : (md(ev.day) + ' ' + ev.zh); }
   var SHOW_DAYS = 10, SHOW_MODELS = 10;
+  var CAL_START = '2026-09-01';
   var D = null, OFFICIAL = null;
   var state = { tool: 'all', expanded: false, modelsExpanded: false };
   var $ = function (s) { return document.querySelector(s); };
@@ -525,7 +526,9 @@
     if (seenLeg) seenLeg.hidden = !(state.tool === 'all' || state.tool === 'claude');
     var box = $('#calendar');
     var end = parseDay(snapshotDay());
-    var start = D.first ? parseDay(D.first) : end;
+    var startKey = CAL_START;
+    if (key(end) < startKey) startKey = D.first || key(end);
+    var start = parseDay(startKey);
     var maxWeeks = 53;
     var gridStart = addDays(start, -((start.getDay() + 6) % 7));
     var weeks = Math.floor(diff(key(gridStart), key(end)) / 7) + 1;
@@ -539,7 +542,8 @@
     el(pat, 'rect', { width: 5, height: 5, class: 'usage-q0' });
     el(pat, 'line', { x1: 0, y1: 0, x2: 0, y2: 5, class: 'usage-hatch-line' });
 
-    var vals = Object.keys(D.days).map(function (k) { return dayTotal(k, state.tool); }).filter(function (v) { return v > 0; }).sort(function (a, b) { return a - b; });
+    var startFloor = key(start);
+    var vals = Object.keys(D.days).filter(function (k) { return k >= startFloor; }).map(function (k) { return dayTotal(k, state.tool); }).filter(function (v) { return v > 0; }).sort(function (a, b) { return a - b; });
     var q = function (p) { return vals[Math.min(vals.length - 1, Math.floor(p * vals.length))]; };
     var t1 = q(0.25), t2 = q(0.5), t3 = q(0.75);
     var level = function (v) { return v <= t1 ? 1 : v <= t2 ? 2 : v <= t3 ? 3 : 4; };
@@ -585,9 +589,8 @@
     var ghKeys = Object.keys(gh.days).filter(function (k) { return gh.days[k] > 0; }).sort();
     var endKey = gh.to || snapshotDay();
     var end = parseDay(endKey);
-    // 与上方 AI 用量日历时间轴对齐（若有更早的 GitHub 提交则一并纳入，最多显示 53 周）
-    var firstKey = D.first || (ghKeys[0] || endKey);
-    if (ghKeys.length && ghKeys[0] < firstKey) firstKey = ghKeys[0];
+    // 与上方 AI 用量日历一致，统一从 2026-09-01 起展示热力图
+    var firstKey = endKey >= CAL_START ? CAL_START : (D.first || ghKeys[0] || endKey);
     var start = parseDay(firstKey);
     var maxWeeks = 53;
     var gridStart = addDays(start, -((start.getDay() + 6) % 7));
@@ -615,7 +618,8 @@
     var s = svg(W, H, TEXT.ghCalLabel(key(start), key(end)));
     s.style.display = 'block';
 
-    var vals = ghKeys.map(function (k) { return gh.days[k]; }).sort(function (a, b) { return a - b; });
+    var startFloor = key(start);
+    var vals = ghKeys.filter(function (k) { return k >= startFloor; }).map(function (k) { return gh.days[k]; }).sort(function (a, b) { return a - b; });
     var q = function (p) { return vals.length ? vals[Math.min(vals.length - 1, Math.floor(p * vals.length))] : 1; };
     var t1 = q(0.25), t2 = q(0.5), t3 = q(0.75);
     var level = function (v) { return v <= t1 ? 1 : v <= t2 ? 2 : v <= t3 ? 3 : 4; };
