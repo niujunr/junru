@@ -99,6 +99,42 @@
         </div>
       </section>
 
+      <section class="usage-section" id="open-source" aria-labelledby="os-title">
+        <div class="usage-section-head">
+          <h2 id="os-title">开源贡献</h2>
+          <a class="usage-gh-link" href="https://github.com/niujunr" target="_blank" rel="noopener noreferrer">GitHub 主页 ↗</a>
+        </div>
+        <p class="usage-sub">在日常 AI 工程与内容生产工作流中发现并修复的已合并上游 PR。</p>
+        <article class="feature-item">
+          <div class="feature-head">
+            <h3 class="feature-title"><a href="https://github.com/Neywa-Labs/mlx-audio" target="_blank" rel="noopener noreferrer">Neywa-Labs/mlx-audio</a> — <a href="https://github.com/Neywa-Labs/mlx-audio/pull/1276" target="_blank" rel="noopener noreferrer">#1276</a></h3>
+          </div>
+          <div class="feature-meta">
+            <span class="feature-badge feature-badge--merged">Merged</span>
+            <span>Apple Silicon MLX · 2026 年 12 月 · Closes #557</span>
+          </div>
+          <p class="feature-desc">在 Apple Silicon 本地跑 MLX Qwen3-TTS 语音合成工作流时，发现向非 Base 模型传入语音克隆参考音频参数时不会报错。改为在校验阶段快速拦截并抛出明确的 <code>ValueError</code> / HTTP 400 诊断提示，同时补齐回归测试，获维护者 <a href="https://github.com/lucasnewman" target="_blank" rel="noopener noreferrer">@lucasnewman</a> 批准（<code>LGTM</code>）合入主干。</p>
+          <div class="feature-links">
+            <a href="https://github.com/Neywa-Labs/mlx-audio/pull/1276" target="_blank" rel="noopener noreferrer">PR #1276</a>
+            <a href="https://github.com/Neywa-Labs/mlx-audio/issues/557" target="_blank" rel="noopener noreferrer">Issue #557</a>
+          </div>
+        </article>
+        <article class="feature-item">
+          <div class="feature-head">
+            <h3 class="feature-title"><a href="https://github.com/remotion-dev/remotion" target="_blank" rel="noopener noreferrer">remotion-dev/remotion</a> — <a href="https://github.com/remotion-dev/remotion/pull/13818" target="_blank" rel="noopener noreferrer">#13818</a></h3>
+          </div>
+          <div class="feature-meta">
+            <span class="feature-badge feature-badge--merged">Merged</span>
+            <span>20k+ ★ · 2026 年 12 月 · Closes #9421</span>
+          </div>
+          <p class="feature-desc">在用 Remotion 跑自动化视频渲染与 Lambda 部署时，发现其处理目录软链和坏软链在校验、哈希、S3 上传三阶段行为不一致。将三阶段抽离为统一校验模块，补齐 POSIX / Windows 跨平台错误映射、单元与集成测试并更新官方文档，由创始人 <a href="https://github.com/JonnyBurger" target="_blank" rel="noopener noreferrer">@JonnyBurger</a> 零返工合入主干。</p>
+          <div class="feature-links">
+            <a href="https://github.com/remotion-dev/remotion/pull/13818" target="_blank" rel="noopener noreferrer">PR #13818</a>
+            <a href="https://github.com/remotion-dev/remotion/issues/9421" target="_blank" rel="noopener noreferrer">Issue #9421</a>
+          </div>
+        </article>
+      </section>
+
       <section class="usage-section" aria-labelledby="models-title">
         <h2 id="models-title">按模型</h2>
         <table class="usage-table" id="models"></table>

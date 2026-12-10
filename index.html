@@ -96,26 +96,10 @@
               <span class="feature-badge feature-badge--merged">Merged</span>
               <span>20k+ ★ · 2026 年 12 月 · Closes #9421</span>
             </div>
-            <p class="feature-desc">真实 Bug 修复。在用 Remotion 跑自动化视频渲染与 Lambda 部署时，发现其在处理目录软链和坏软链时，校验、哈希、S3 上传三个阶段行为不一致，甚至会拖到上传阶段才抛出底层文件系统报错。将三个阶段抽离为统一校验模块，补齐 POSIX / Windows 跨平台错误映射、单元与集成测试并同步更新官方文档，最终由创始人 <a href="https://github.com/JonnyBurger" target="_blank" rel="noopener noreferrer">@JonnyBurger</a> 零返工直接合入主干。</p>
+            <p class="feature-desc">在用 Remotion 跑自动化视频渲染与 Lambda 部署时，发现其处理目录软链和坏软链在校验、哈希、S3 上传三阶段行为不一致。将三阶段抽离为统一校验模块，补齐跨平台错误映射、单元/集成测试与官方文档，由创始人 <a href="https://github.com/JonnyBurger" target="_blank" rel="noopener noreferrer">@JonnyBurger</a> 零返工合入主干。</p>
             <div class="feature-links">
               <a href="https://github.com/remotion-dev/remotion/pull/13818" target="_blank" rel="noopener noreferrer">PR #13818</a>
-              <a href="https://github.com/remotion-dev/remotion/issues/9421" target="_blank" rel="noopener noreferrer">Issue #9421</a>
-              <a href="https://github.com/niujunr" target="_blank" rel="noopener noreferrer">GitHub 主页</a>
-            </div>
-          </article>
-          <article class="feature-item">
-            <div class="feature-head">
-              <h3 class="feature-title"><a href="https://github.com/Neywa-Labs/mlx-audio" target="_blank" rel="noopener noreferrer">Neywa-Labs/mlx-audio</a> — <a href="https://github.com/Neywa-Labs/mlx-audio/pull/1276" target="_blank" rel="noopener noreferrer">#1276</a></h3>
-            </div>
-            <div class="feature-meta">
-              <span class="feature-badge feature-badge--merged">Merged</span>
-              <span>Apple Silicon MLX · 2026 年 12 月 · Closes #557</span>
-            </div>
-            <p class="feature-desc">真实 Bug 修复。在 Apple Silicon 本地跑 MLX Qwen3-TTS 语音合成工作流时，发现向非 Base 模型传入语音克隆参考音频参数时不会报错，导致静默异常。改为在校验阶段快速拦截并抛出明确的 <code>ValueError</code> / HTTP 400 诊断提示，同时补齐回归测试，获维护者 <a href="https://github.com/lucasnewman" target="_blank" rel="noopener noreferrer">@lucasnewman</a> 批准（<code>LGTM</code>）合入主干。</p>
-            <div class="feature-links">
-              <a href="https://github.com/Neywa-Labs/mlx-audio/pull/1276" target="_blank" rel="noopener noreferrer">PR #1276</a>
-              <a href="https://github.com/Neywa-Labs/mlx-audio/issues/557" target="_blank" rel="noopener noreferrer">Issue #557</a>
-              <a href="https://github.com/niujunr" target="_blank" rel="noopener noreferrer">GitHub 主页</a>
+              <a href="usage.html#open-source">查看全部开源贡献 →</a>
             </div>
           </article>
         </section>
@@ -123,8 +107,6 @@
         <section class="interests">
           <h2>动态</h2>
           <ul class="plain-list">
-            <li><strong>2026 年 12 月</strong> — 向 Apple Silicon 语音开源框架 <a href="https://github.com/Neywa-Labs/mlx-audio/pull/1276" target="_blank" rel="noopener noreferrer">Neywa-Labs/mlx-audio (#1276)</a> 提交的 Qwen3-TTS 语音克隆校验修复（Closes #557）获维护者 @lucasnewman 批准合入主干。</li>
-            <li><strong>2026 年 12 月</strong> — 向 20k+ ★ 开源项目 <a href="https://github.com/remotion-dev/remotion/pull/13818" target="_blank" rel="noopener noreferrer">remotion-dev/remotion (#13818)</a> 提交的 <code>@remotion/lambda</code> 软链 Bug 修复（Closes #9421）获创始人 @JonnyBurger 零返工合入主干。</li>
             <li><strong>2026 年 12 月</strong> — 在「主桌之上」发表长文与播客<a href="https://mp.weixin.qq.com/s/RqCfp5cEtdX-91OOezBlJA" target="_blank" rel="noopener noreferrer">《从周受资到黄仁勋：3.6万亿算力帝王国会山受审，美国国会115年驯服商业巨头的宪政铁律》</a>，突破 10 万+。</li>
             <li><strong>2026 年 10 月</strong> — 上线<a href="usage.html">个人 AI 用量实时看板</a>，每天自动统计多款工具的 Token 用量与模型分布。</li>
             <li><strong>2026 年 1 月</strong> — 抵达<a href="projects.html">南极点</a>，踏上南极大陆。</li>
