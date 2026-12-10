@@ -261,7 +261,7 @@ p { margin: 0 0 1.1rem; }
 .entry-logo img { display: block; width: auto; max-width: 100%; }
 .entry-logo span { color: var(--muted); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; font-size: 0.92rem; font-weight: 400; }
 .logo-hongshan { height: 2.6rem; }
-.logo-zhenfund { height: 2.3rem; }
+.logo-zhenfund { height: 1.55rem; }
 
 /* 「经历」页的教育部分：两所学校并排，每所学校一个照片拼贴，像一页相册 */
 .education { margin-top: 3.4rem; }
