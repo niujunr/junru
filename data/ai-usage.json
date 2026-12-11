@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11 12:20 +0800",
+ "updated": "2026-12-11 23:50 +0800",
  "first": "2026-04-26",
  "tools": [
   {
@@ -33,16 +33,16 @@
  },
  "chatgpt": {
   "lifetime": 11120911081,
-  "asOf": "2026-12-11 12:20 +0800",
+  "asOf": "2026-12-11 23:50 +0800",
   "currentStreakDays": 0,
   "peakDailyTokens": 496956705
  },
  "github": {
   "login": "niujunr",
-  "total": 487,
+  "total": 488,
   "from": "2025-12-07",
   "to": "2026-12-11",
-  "asOf": "2026-12-11 12:20 +0800",
+  "asOf": "2026-12-11 23:50 +0800",
   "days": {
    "2026-07-03": 2,
    "2026-07-05": 1,
@@ -95,7 +95,7 @@
    "2026-12-08": 8,
    "2026-12-09": 3,
    "2026-12-10": 14,
-   "2026-12-11": 5
+   "2026-12-11": 6
   }
  },
  "official": {
@@ -705,7 +705,7 @@
    "antigravity": 68477924
   },
   "2026-12-11": {
-   "antigravity": 39468304
+   "antigravity": 61341436
   }
  },
  "estimated": [
@@ -826,7 +826,7 @@
   {
    "tool": "antigravity",
    "name": "Gemini 4 Neon",
-   "tokens": 2672228436
+   "tokens": 2685754699
   },
   {
    "tool": "codex",
@@ -836,12 +836,12 @@
   {
    "tool": "antigravity",
    "name": "Gemini 4 Hydrogen",
-   "tokens": 1511217273
+   "tokens": 1514355956
   },
   {
    "tool": "antigravity",
    "name": "Gemini 4 Carbon",
-   "tokens": 1236206375
+   "tokens": 1241414561
   },
   {
    "tool": "codex",
