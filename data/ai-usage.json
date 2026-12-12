@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11 23:50 +0800",
+ "updated": "2026-12-12 23:50 +0800",
  "first": "2026-04-26",
  "tools": [
   {
@@ -33,16 +33,16 @@
  },
  "chatgpt": {
   "lifetime": 11120911081,
-  "asOf": "2026-12-11 23:50 +0800",
+  "asOf": "2026-12-12 23:50 +0800",
   "currentStreakDays": 0,
   "peakDailyTokens": 496956705
  },
  "github": {
   "login": "niujunr",
-  "total": 488,
+  "total": 489,
   "from": "2025-12-07",
-  "to": "2026-12-11",
-  "asOf": "2026-12-11 23:50 +0800",
+  "to": "2026-12-12",
+  "asOf": "2026-12-12 23:50 +0800",
   "days": {
    "2026-07-03": 2,
    "2026-07-05": 1,
@@ -95,7 +95,7 @@
    "2026-12-08": 8,
    "2026-12-09": 3,
    "2026-12-10": 14,
-   "2026-12-11": 6
+   "2026-12-11": 7
   }
  },
  "official": {
@@ -201,9 +201,9 @@
    "chatgpt": 179391018
   },
   "2026-07-11": {
-   "claude_code": 35815,
    "codex": 351758393,
-   "chatgpt": 168344807
+   "chatgpt": 168344807,
+   "claude_code": 35815
   },
   "2026-07-12": {
    "codex": 57515052,
@@ -401,109 +401,109 @@
    "chatgpt": 258308322
   },
   "2026-10-08": {
-   "claude_code": 73483937,
    "chatgpt": 102968591,
-   "grok": 667467
+   "grok": 667467,
+   "claude_code": 73483937
   },
   "2026-10-09": {
-   "claude_code": 44217302,
    "chatgpt": 68494774,
-   "grok": 841370
+   "grok": 841370,
+   "claude_code": 44217302
   },
   "2026-10-10": {
-   "claude_code": 44935033,
    "chatgpt": 181750543,
-   "grok": 532065
+   "grok": 532065,
+   "claude_code": 46037963
   },
   "2026-10-11": {
-   "claude_code": 58183844,
    "codex": 153074350,
    "chatgpt": 299815913,
-   "grok": 14157953
+   "grok": 14157953,
+   "claude_code": 222713652
   },
   "2026-10-12": {
-   "claude_code": 3317972,
    "codex": 89642539,
    "chatgpt": 223562396,
-   "grok": 48483466
+   "grok": 48483466,
+   "claude_code": 4544308
   },
   "2026-10-13": {
-   "claude_code": 121973671,
    "codex": 14342171,
    "chatgpt": 153672922,
-   "grok": 54395488
+   "grok": 54395488,
+   "claude_code": 121973671
   },
   "2026-10-14": {
-   "claude_code": 205455852,
    "chatgpt": 357821229,
-   "grok": 78464275
+   "grok": 78464275,
+   "claude_code": 205455852
   },
   "2026-10-15": {
-   "claude_code": 283979286,
    "grok": 192364386,
-   "chatgpt": 208166312
+   "chatgpt": 208166312,
+   "claude_code": 283979286
   },
   "2026-10-16": {
-   "claude_code": 295973626,
    "codex": 75473435,
    "grok": 53875283,
-   "chatgpt": 246566848
+   "chatgpt": 246566848,
+   "claude_code": 295973626
   },
   "2026-10-17": {
-   "claude_code": 183660298,
    "codex": 2428866,
    "grok": 58559891,
-   "chatgpt": 128146110
+   "chatgpt": 128146110,
+   "claude_code": 183660298
   },
   "2026-10-18": {
-   "claude_code": 184718255,
    "codex": 52092978,
    "grok": 1476054,
-   "chatgpt": 255714083
+   "chatgpt": 255714083,
+   "claude_code": 184718255
   },
   "2026-10-19": {
-   "claude_code": 9834938,
-   "chatgpt": 319973760
+   "chatgpt": 319973760,
+   "claude_code": 9834938
   },
   "2026-10-20": {
-   "claude_code": 305036099,
    "codex": 27071934,
    "chatgpt": 331354162,
-   "grok": 883343
+   "grok": 883343,
+   "claude_code": 305036099
   },
   "2026-10-21": {
-   "claude_code": 112733826,
-   "chatgpt": 228797569
+   "chatgpt": 228797569,
+   "claude_code": 112733826
   },
   "2026-10-22": {
-   "claude_code": 148311759,
    "codex": 10247690,
    "chatgpt": 265994992,
-   "grok": 8895981
+   "grok": 8895981,
+   "claude_code": 148311759
   },
   "2026-10-23": {
-   "claude_code": 326818273,
    "codex": 14268117,
    "chatgpt": 96750543,
-   "grok": 6558261
+   "grok": 6558261,
+   "claude_code": 326818273
   },
   "2026-10-24": {
-   "claude_code": 64869400,
    "codex": 5151076,
    "chatgpt": 66154336,
-   "grok": 3515264
+   "grok": 3515264,
+   "claude_code": 64869400
   },
   "2026-10-25": {
-   "claude_code": 327772330,
    "codex": 17188267,
    "chatgpt": 40205203,
-   "grok": 2336183
+   "grok": 2336183,
+   "claude_code": 327772330
   },
   "2026-10-26": {
-   "claude_code": 52446858,
    "codex": 11903452,
    "grok": 2693865,
-   "chatgpt": 9827289
+   "chatgpt": 9827289,
+   "claude_code": 52446858
   },
   "2026-10-27": {
    "codex": 20997752,
@@ -511,10 +511,10 @@
    "chatgpt": 64316211
   },
   "2026-10-28": {
-   "claude_code": 42561942,
    "codex": 30488175,
    "grok": 3548408,
-   "chatgpt": 104367933
+   "chatgpt": 104367933,
+   "claude_code": 42561942
   },
   "2026-10-29": {
    "codex": 59819654,
@@ -581,9 +581,9 @@
    "antigravity": 87837393
   },
   "2026-11-12": {
-   "claude_code": 22051656,
    "codex": 27693158,
    "chatgpt": 42213028,
+   "claude_code": 22051656,
    "antigravity": 182170184
   },
   "2026-11-13": {
@@ -652,7 +652,7 @@
    "antigravity": 157183977
   },
   "2026-11-26": {
-   "codex": 153727375,
+   "codex": 158401080,
    "chatgpt": 186187207,
    "antigravity": 201250547
   },
@@ -702,10 +702,15 @@
    "antigravity": 102119004
   },
   "2026-12-10": {
+   "claude_code": 7924775,
    "antigravity": 68477924
   },
   "2026-12-11": {
-   "antigravity": 61341436
+   "claude_code": 277667810,
+   "antigravity": 63103407
+  },
+  "2026-12-12": {
+   "antigravity": 31320797
   }
  },
  "estimated": [
@@ -809,7 +814,9 @@
   "2026-11-24",
   "2026-11-25",
   "2026-11-26",
-  "2026-11-27"
+  "2026-11-27",
+  "2026-11-28",
+  "2026-11-29"
  ],
  "seen": [],
  "models": [
@@ -821,12 +828,12 @@
   {
    "tool": "claude_code",
    "name": "Opus 5.5",
-   "tokens": 2878304749
+   "tokens": 3329317328
   },
   {
    "tool": "antigravity",
    "name": "Gemini 4 Neon",
-   "tokens": 2685754699
+   "tokens": 2706472152
   },
   {
    "tool": "codex",
@@ -836,12 +843,12 @@
   {
    "tool": "antigravity",
    "name": "Gemini 4 Hydrogen",
-   "tokens": 1514355956
+   "tokens": 1521116591
   },
   {
    "tool": "antigravity",
    "name": "Gemini 4 Carbon",
-   "tokens": 1241414561
+   "tokens": 1247019241
   },
   {
    "tool": "codex",
@@ -924,6 +931,16 @@
    "tokens": 1442937
   },
   {
+   "tool": "claude_code",
+   "name": "Fable 5",
+   "tokens": 1226336
+  },
+  {
+   "tool": "claude_code",
+   "name": "Haiku 5.5",
+   "tokens": 212744
+  },
+  {
    "tool": "codex",
    "name": "gpt-5.4-mini",
    "tokens": 52049
@@ -939,5 +956,6 @@
    "tokens": 24584
   }
  ],
- "antigravityImports": 1
+ "antigravityImports": 1,
+ "claudeImports": 1
 }
