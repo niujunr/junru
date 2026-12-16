@@ -12,6 +12,11 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://niujunr.github.io/junru/en/experience.html"/>
   </url>
   <url>
+    <loc>https://niujunr.github.io/junru/writing.html</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://niujunr.github.io/junru/writing.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://niujunr.github.io/junru/en/writing.html"/>
+  </url>
+  <url>
     <loc>https://niujunr.github.io/junru/projects.html</loc>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://niujunr.github.io/junru/projects.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://niujunr.github.io/junru/en/projects.html"/>
@@ -30,6 +35,11 @@
     <loc>https://niujunr.github.io/junru/en/experience.html</loc>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://niujunr.github.io/junru/experience.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://niujunr.github.io/junru/en/experience.html"/>
+  </url>
+  <url>
+    <loc>https://niujunr.github.io/junru/en/writing.html</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://niujunr.github.io/junru/writing.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://niujunr.github.io/junru/en/writing.html"/>
   </url>
   <url>
     <loc>https://niujunr.github.io/junru/en/projects.html</loc>

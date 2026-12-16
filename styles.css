@@ -211,6 +211,78 @@ p { margin: 0 0 1.1rem; }
   color: #5a32a3;
 }
 
+.section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.4rem 1rem;
+  max-width: 42rem;
+  margin-bottom: 0.85rem;
+}
+
+.section-head h2 { margin: 0; }
+
+.section-more {
+  font-size: 0.88rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.writing-compact {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  max-width: 42rem;
+}
+
+.writing-compact-item {
+  padding: 0.85rem 0;
+  border-top: 1px solid var(--rule);
+}
+
+.writing-compact-item:first-child {
+  padding-top: 0.25rem;
+  border-top: 0;
+}
+
+.writing-compact-title {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.45;
+}
+
+.writing-compact-title a { color: var(--ink); }
+.writing-compact-title a:hover,
+.writing-compact-title a:focus-visible { color: var(--accent); text-decoration: underline; }
+
+.writing-compact-item .feature-meta {
+  margin: 0.35rem 0 0;
+}
+
+.writing-list {
+  max-width: 46rem;
+}
+
+.writing-entry {
+  padding: 1.8rem 0;
+  border-top: 1px solid var(--rule);
+}
+
+.writing-title {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.18rem;
+  font-weight: 700;
+  line-height: 1.42;
+}
+
+.writing-title a { color: var(--ink); }
+.writing-title a:hover,
+.writing-title a:focus-visible { color: var(--accent); text-decoration: underline; }
+
 .feature-desc {
   margin: 0;
   color: var(--muted);
