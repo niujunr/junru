@@ -211,6 +211,11 @@ p { margin: 0 0 1.1rem; }
   color: #5a32a3;
 }
 
+.feature-badge--approved {
+  background: #eaf6ee;
+  color: #1a7f37;
+}
+
 .section-head {
   display: flex;
   flex-wrap: wrap;
