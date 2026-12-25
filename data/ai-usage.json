@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23 23:50 -0800",
+ "updated": "2026-12-24 23:50 -0800",
  "first": "2026-04-26",
  "tools": [
   {
@@ -32,17 +32,17 @@
   "to": "2026-11-01"
  },
  "chatgpt": {
-  "lifetime": 11244245299,
-  "asOf": "2026-12-23 23:50 -0800",
-  "currentStreakDays": 8,
+  "lifetime": 11265183747,
+  "asOf": "2026-12-24 23:50 -0800",
+  "currentStreakDays": 9,
   "peakDailyTokens": 496956705
  },
  "github": {
   "login": "niujunr",
-  "total": 535,
+  "total": 537,
   "from": "2025-12-21",
-  "to": "2026-12-23",
-  "asOf": "2026-12-23 23:50 -0800",
+  "to": "2026-12-24",
+  "asOf": "2026-12-24 23:50 -0800",
   "days": {
    "2026-07-03": 2,
    "2026-07-05": 1,
@@ -109,7 +109,8 @@
    "2026-12-20": 3,
    "2026-12-21": 1,
    "2026-12-22": 4,
-   "2026-12-23": 2
+   "2026-12-23": 3,
+   "2026-12-24": 1
   }
  },
  "official": {
@@ -794,7 +795,11 @@
    "antigravity": 61830102
   },
   "2026-12-24": {
+   "chatgpt": 20938448,
    "antigravity": 31088936
+  },
+  "2026-12-25": {
+   "antigravity": 24957622
   }
  },
  "estimated": [
@@ -984,17 +989,17 @@
   {
    "tool": "antigravity",
    "name": "Gemini Carbon",
-   "tokens": 94009042
+   "tokens": 102705448
   },
   {
    "tool": "antigravity",
    "name": "Gemini Hydrogen",
-   "tokens": 88658766
+   "tokens": 91544197
   },
   {
    "tool": "antigravity",
    "name": "Gemini Neon",
-   "tokens": 67787622
+   "tokens": 81163407
   },
   {
    "tool": "antigravity",
