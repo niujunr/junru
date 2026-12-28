@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26 23:50 -0800",
+ "updated": "2026-12-27 23:50 -0800",
  "first": "2026-04-26",
  "tools": [
   {
@@ -32,17 +32,17 @@
   "to": "2026-11-01"
  },
  "chatgpt": {
-  "lifetime": 11296773704,
-  "asOf": "2026-12-26 23:50 -0800",
-  "currentStreakDays": 11,
+  "lifetime": 11311895301,
+  "asOf": "2026-12-27 23:50 -0800",
+  "currentStreakDays": 12,
   "peakDailyTokens": 496956705
  },
  "github": {
   "login": "niujunr",
-  "total": 541,
-  "from": "2025-12-21",
-  "to": "2026-12-26",
-  "asOf": "2026-12-26 23:50 -0800",
+  "total": 543,
+  "from": "2025-12-28",
+  "to": "2026-12-27",
+  "asOf": "2026-12-27 23:50 -0800",
   "days": {
    "2026-07-03": 2,
    "2026-07-05": 1,
@@ -112,7 +112,7 @@
    "2026-12-23": 3,
    "2026-12-24": 2,
    "2026-12-25": 1,
-   "2026-12-26": 2
+   "2026-12-26": 4
   }
  },
  "official": {
@@ -809,7 +809,11 @@
    "antigravity": 67712611
   },
   "2026-12-27": {
-   "antigravity": 64860565
+   "chatgpt": 15121597,
+   "antigravity": 84911292
+  },
+  "2026-12-28": {
+   "antigravity": 68445203
   }
  },
  "estimated": [
@@ -993,23 +997,23 @@
   },
   {
    "tool": "antigravity",
+   "name": "Gemini Carbon",
+   "tokens": 282370296
+  },
+  {
+   "tool": "antigravity",
    "name": "Claude Opus 5.5",
    "tokens": 279299014
   },
   {
    "tool": "antigravity",
-   "name": "Gemini Carbon",
-   "tokens": 202060830
-  },
-  {
-   "tool": "antigravity",
    "name": "Gemini Neon",
-   "tokens": 102806482
+   "tokens": 107890868
   },
   {
    "tool": "antigravity",
    "name": "Gemini Hydrogen",
-   "tokens": 98457664
+   "tokens": 101559742
   },
   {
    "tool": "antigravity",
