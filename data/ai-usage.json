@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30 23:50 -0800",
+ "updated": "2026-12-31 23:50 -0800",
  "first": "2026-04-26",
  "tools": [
   {
@@ -32,17 +32,17 @@
   "to": "2026-11-01"
  },
  "chatgpt": {
-  "lifetime": 11378479932,
-  "asOf": "2026-12-30 23:50 -0800",
-  "currentStreakDays": 15,
+  "lifetime": 11391694949,
+  "asOf": "2026-12-31 23:50 -0800",
+  "currentStreakDays": 17,
   "peakDailyTokens": 496956705
  },
  "github": {
   "login": "niujunr",
-  "total": 546,
+  "total": 548,
   "from": "2025-12-28",
-  "to": "2026-12-30",
-  "asOf": "2026-12-30 23:50 -0800",
+  "to": "2026-12-31",
+  "asOf": "2026-12-31 23:50 -0800",
   "days": {
    "2026-07-03": 2,
    "2026-07-05": 1,
@@ -115,7 +115,9 @@
    "2026-12-26": 4,
    "2026-12-27": 1,
    "2026-12-28": 1,
-   "2026-12-29": 1
+   "2026-12-29": 1,
+   "2026-12-30": 1,
+   "2026-12-31": 1
   }
  },
  "official": {
@@ -828,7 +830,13 @@
    "antigravity": 16468116
   },
   "2026-12-31": {
+   "codex": 2938182,
+   "chatgpt": 11921032,
    "antigravity": 11342903
+  },
+  "2027-01-01": {
+   "chatgpt": 1293985,
+   "antigravity": 17930550
   }
  },
  "estimated": [
@@ -946,14 +954,18 @@
   "2026-11-26",
   "2026-11-27",
   "2026-11-28",
-  "2026-11-29"
+  "2026-11-29",
+  "2026-12-16",
+  "2026-12-20",
+  "2026-12-22",
+  "2026-12-23"
  ],
  "seen": [],
  "models": [
   {
    "tool": "codex",
    "name": "gpt-6-astra",
-   "tokens": 4328690950
+   "tokens": 4331233151
   },
   {
    "tool": "claude_code",
@@ -1003,12 +1015,12 @@
   {
    "tool": "codex",
    "name": "codex-auto-review",
-   "tokens": 471146013
+   "tokens": 471541994
   },
   {
    "tool": "antigravity",
    "name": "Gemini Carbon",
-   "tokens": 344343083
+   "tokens": 358224603
   },
   {
    "tool": "antigravity",
@@ -1023,12 +1035,12 @@
   {
    "tool": "antigravity",
    "name": "Gemini Neon",
-   "tokens": 146985601
+   "tokens": 147663034
   },
   {
    "tool": "antigravity",
    "name": "Gemini Hydrogen",
-   "tokens": 112913979
+   "tokens": 116285576
   },
   {
    "tool": "antigravity",
