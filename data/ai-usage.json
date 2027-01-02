@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31 23:50 -0800",
+ "updated": "2027-01-01 23:50 -0800",
  "first": "2026-04-26",
  "tools": [
   {
@@ -32,17 +32,17 @@
   "to": "2026-11-01"
  },
  "chatgpt": {
-  "lifetime": 11391694949,
-  "asOf": "2026-12-31 23:50 -0800",
+  "lifetime": 11404899745,
+  "asOf": "2027-01-01 23:50 -0800",
   "currentStreakDays": 17,
   "peakDailyTokens": 496956705
  },
  "github": {
   "login": "niujunr",
-  "total": 548,
+  "total": 550,
   "from": "2025-12-28",
-  "to": "2026-12-31",
-  "asOf": "2026-12-31 23:50 -0800",
+  "to": "2027-01-01",
+  "asOf": "2027-01-01 23:50 -0800",
   "days": {
    "2026-07-03": 2,
    "2026-07-05": 1,
@@ -117,7 +117,8 @@
    "2026-12-28": 1,
    "2026-12-29": 1,
    "2026-12-30": 1,
-   "2026-12-31": 1
+   "2026-12-31": 2,
+   "2027-01-01": 1
   }
  },
  "official": {
@@ -835,8 +836,12 @@
    "antigravity": 11342903
   },
   "2027-01-01": {
-   "chatgpt": 1293985,
-   "antigravity": 17930550
+   "chatgpt": 14498781,
+   "codex": 7082976,
+   "antigravity": 18107839
+  },
+  "2027-01-02": {
+   "antigravity": 64166235
   }
  },
  "estimated": [
@@ -965,7 +970,7 @@
   {
    "tool": "codex",
    "name": "gpt-6-astra",
-   "tokens": 4331233151
+   "tokens": 4336979567
   },
   {
    "tool": "claude_code",
@@ -1015,12 +1020,12 @@
   {
    "tool": "codex",
    "name": "codex-auto-review",
-   "tokens": 471541994
+   "tokens": 472878554
   },
   {
    "tool": "antigravity",
    "name": "Gemini Carbon",
-   "tokens": 358224603
+   "tokens": 395896193
   },
   {
    "tool": "antigravity",
@@ -1035,12 +1040,12 @@
   {
    "tool": "antigravity",
    "name": "Gemini Neon",
-   "tokens": 147663034
+   "tokens": 153662321
   },
   {
    "tool": "antigravity",
    "name": "Gemini Hydrogen",
-   "tokens": 116285576
+   "tokens": 119870774
   },
   {
    "tool": "antigravity",
@@ -1068,6 +1073,11 @@
    "tokens": 22893017
   },
   {
+   "tool": "antigravity",
+   "name": "Gemini Helium",
+   "tokens": 21748701
+  },
+  {
    "tool": "cowork",
    "name": "Fable 5",
    "tokens": 13384089
@@ -1076,11 +1086,6 @@
    "tool": "claude_code",
    "name": "Fable 5.1",
    "tokens": 10685255
-  },
-  {
-   "tool": "antigravity",
-   "name": "Gemini Helium",
-   "tokens": 4661252
   },
   {
    "tool": "cowork",
